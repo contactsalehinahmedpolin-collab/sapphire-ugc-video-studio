@@ -201,3 +201,49 @@ def test_render_failure_is_isolated_and_reported(inputs, tmp_path, monkeypatch):
     result = run_batch(make_plan(product, template, matrix, 2, 'meta', 'local', Rates()), tmp_path / 'out', dry_run=False)
     assert result['failed'] == 2 and result['rendered'] == 0
     assert len(list((tmp_path / 'out').glob('*/error.json'))) == 2
+
+
+def test_voice_contract_writes_atomically(tmp_path, monkeypatch):
+    import sapphire_video.providers as p
+    calls = []
+    class Response:
+        content = b'complete-audio'
+    def fake(method, url, **kwargs):
+        calls.append((method, url, kwargs)); return Response()
+    monkeypatch.setattr(p, 'request', fake)
+    out = tmp_path / 'voice.mp3'
+    ElevenVoice({'ELEVENLABS_API_KEY': 'test-only', 'ELEVENLABS_VOICE_ID': 'licensed-id'}).generate('Helps support daily energy.', out)
+    assert out.read_bytes() == b'complete-audio'
+    assert not out.with_suffix('.partial.mp3').exists()
+    assert calls[0][2]['json']['text'] == 'Helps support daily energy.'
+    assert calls[0][2]['json']['model_id'] == 'eleven_multilingual_v2'
+
+
+def test_analysis_contract_validates_untrusted_response(inputs, tmp_path, monkeypatch):
+    import sapphire_video.providers as p
+    source = tmp_path / 'ref.mp4'; source.write_bytes(b'fake-video-for-contract-only')
+    data = {'candidates': [{'content': {'parts': [{'text': inputs[1].model_dump_json()}]}}]}
+    class Response:
+        def json(self): return data
+    monkeypatch.setattr(p, 'request', lambda *a, **k: Response())
+    analyzer = p.GeminiAnalyzer({'GEMINI_API_KEY': 'test-only'})
+    assert analyzer.analyze(source) == inputs[1]
+    data['candidates'][0]['content']['parts'][0]['text'] = '{"duration": -1}'
+    with pytest.raises(EngineError, match='invalid template'):
+        analyzer.analyze(source)
+
+
+def test_provider_errors_never_echo_body_or_key(monkeypatch):
+    import sapphire_video.providers as p
+    import httpx
+    class Client:
+        def __init__(self, **kwargs): pass
+        def __enter__(self): return self
+        def __exit__(self, *args): pass
+        def request(self, *args, **kwargs):
+            return httpx.Response(401, text='private-provider-body test-key-secret')
+    monkeypatch.setattr(p.httpx, 'Client', Client)
+    with pytest.raises(EngineError) as error:
+        p.request('POST', 'https://example.com', headers={'Authorization': 'test-key-secret'})
+    assert 'test-key-secret' not in str(error.value)
+    assert 'private-provider-body' not in str(error.value)
