@@ -1,0 +1,11 @@
+{
+  "variant_id": "v0006-eecf24b7cd",
+  "kind": "clip",
+  "name": "clip-05.mp4",
+  "units": 6,
+  "duration_s": 4,
+  "model": "fal-ai/ltx-2.3/image-to-video",
+  "prompt": "Fictional AI presenter, no customer experience or endorsements. No text, logos, packaging, products, medical imagery or physical outcome comparisons. Fictional adult presenter in a neutral cotton shirt, kitchen setting. Fictional presenter framed at eye level in a neutral room. Natural gestures.. Sunlit breakfast counter, plain glass and neutral linens, no labels Silent background, natural camera motion.",
+  "shot": 5,
+  "aspect": "9:16"
+}

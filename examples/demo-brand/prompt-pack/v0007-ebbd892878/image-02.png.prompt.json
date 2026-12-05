@@ -1,0 +1,10 @@
+{
+  "variant_id": "v0007-ebbd892878",
+  "kind": "image",
+  "name": "image-02.png",
+  "units": 1,
+  "model": "fal-ai/flux/schnell",
+  "prompt": "Fictional AI presenter, no customer experience or endorsements. No text, logos, packaging, products, medical imagery or physical outcome comparisons. Fictional adult presenter wearing glasses, breakfast counter setting. Fictional presenter framed at eye level in a neutral room. Natural gestures.. Sunlit breakfast counter, plain glass and neutral linens, no labels",
+  "shot": 2,
+  "aspect": "9:16"
+}

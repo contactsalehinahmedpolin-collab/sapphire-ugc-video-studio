@@ -1,0 +1,15 @@
+{
+  "backend": "prompt-pack",
+  "images": 60,
+  "clips": 60,
+  "seconds": 360,
+  "tts_characters": 3450,
+  "usd": 0.0,
+  "pricing_configured": true,
+  "models": {
+    "image": "fal-ai/flux/schnell",
+    "clip": "fal-ai/ltx-2.3/image-to-video",
+    "tts": "fal-ai/elevenlabs/tts/multilingual-v2"
+  },
+  "cost_basis": "No API calls. Manual generation costs excluded and UNKNOWN."
+}

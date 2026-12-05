@@ -7,3 +7,8 @@ ln -sfn "$SKILL_SRC" "$HOME/.agents/skills/sapphire-ugc-video-studio"
 ln -sfn "$SKILL_SRC" "$HOME/.claude/skills/sapphire-ugc-video-studio"
 ln -sfn "$SKILL_SRC" "$HOME/.codex/skills/sapphire-ugc-video-studio"
 echo "[✓] Installed sapphire-ugc-video-studio into Claude Code, Codex & Agent Skills."
+
+for skill_root in "$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.codex/skills"; do
+  ln -sfn "$REPO_DIR/skills/supp-ad-engine" "$skill_root/supp-ad-engine"
+done
+echo "[✓] Installed supp-ad-engine alongside the existing studio skill."

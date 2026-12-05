@@ -1,0 +1,11 @@
+{
+  "packaging_overlay_only": [
+    "../../packshot.png"
+  ],
+  "logo_overlay_only": "../../logo.png",
+  "never_generate_packaging": true,
+  "asset_sha256": {
+    "logo.png": "abc395d3093a6e4c39fce57740b88a7103148f511ad9125710c72734baf4e89b",
+    "packshot.png": "d279977ad50382773e09ee4ced4a649e5938a1c6097f2b13964889fd4618301c"
+  }
+}

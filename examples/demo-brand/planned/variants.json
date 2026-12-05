@@ -1,0 +1,322 @@
+{
+  "version": 1,
+  "format": {
+    "id": "talking-head-ugc",
+    "name": "Talking-head UGC",
+    "aspect": [
+      "9:16",
+      "16:9",
+      "4:5"
+    ],
+    "duration_s": 20,
+    "slots": [
+      "hook_line",
+      "problem_line",
+      "product_shot",
+      "benefit_line",
+      "social_proof_line",
+      "cta_line",
+      "avatar",
+      "broll"
+    ],
+    "shots": [
+      {
+        "start_s": 0,
+        "duration_s": 2,
+        "slot": "hook_line",
+        "visual": "Fictional presenter framed at eye level in a neutral room. Natural gestures."
+      },
+      {
+        "start_s": 2,
+        "duration_s": 3,
+        "slot": "problem_line",
+        "visual": "Fictional presenter framed at eye level in a neutral room. Natural gestures."
+      },
+      {
+        "start_s": 5,
+        "duration_s": 4,
+        "slot": "product_shot",
+        "visual": "Fictional presenter framed at eye level in a neutral room. Natural gestures."
+      },
+      {
+        "start_s": 9,
+        "duration_s": 4,
+        "slot": "benefit_line",
+        "visual": "Fictional presenter framed at eye level in a neutral room. Natural gestures."
+      },
+      {
+        "start_s": 13,
+        "duration_s": 3,
+        "slot": "social_proof_line",
+        "visual": "Fictional presenter framed at eye level in a neutral room. Natural gestures."
+      },
+      {
+        "start_s": 16,
+        "duration_s": 4,
+        "slot": "cta_line",
+        "visual": "Fictional presenter framed at eye level in a neutral room. Natural gestures."
+      }
+    ],
+    "caption_style": {
+      "position": "lower",
+      "font_size": 52
+    }
+  },
+  "kit": {
+    "name": "Demo Greens",
+    "fictional": true,
+    "colors": {
+      "background": "#173F36",
+      "foreground": "#FFFFFF",
+      "accent": "#B4DFA3"
+    },
+    "fonts": {
+      "primary": "system:Sans"
+    },
+    "logo": "logo.png",
+    "packshots": [
+      "packshot.png"
+    ],
+    "approved_claims": [
+      "Helps support a balanced daily wellness routine.",
+      "Supports general wellbeing alongside regular meals and movement."
+    ],
+    "claim_paraphrases": [],
+    "banned_words": [
+      "miracle",
+      "guaranteed"
+    ],
+    "required_disclaimer": "These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.",
+    "product_facts": {
+      "identity": "Fictional demonstration powder. Not for sale.",
+      "destination": "No real Amazon listing exists."
+    },
+    "avatars_are_ai": true,
+    "avatars": [
+      {
+        "id": "ai-presenter-1",
+        "is_ai": true,
+        "description": "Fictional adult presenter in a neutral cotton shirt, kitchen setting"
+      },
+      {
+        "id": "ai-presenter-2",
+        "is_ai": true,
+        "description": "Fictional adult presenter with short hair, sunlit studio setting"
+      },
+      {
+        "id": "ai-presenter-3",
+        "is_ai": true,
+        "description": "Fictional adult presenter wearing glasses, breakfast counter setting"
+      },
+      {
+        "id": "ai-presenter-4",
+        "is_ai": true,
+        "description": "Fictional adult presenter in a navy sweater, dining room setting"
+      },
+      {
+        "id": "ai-presenter-5",
+        "is_ai": true,
+        "description": "Fictional adult presenter in a white shirt, quiet apartment setting"
+      }
+    ],
+    "hooks": [
+      "Make space for a simpler daily ritual.",
+      "What belongs on a considered breakfast counter?",
+      "A closer look at your morning routine.",
+      "Small daily choices deserve a little attention.",
+      "Start with the details of your routine.",
+      "A familiar ritual from a fresh perspective.",
+      "Keep the everyday process easy to understand.",
+      "Meet a fictional concept for daily routines.",
+      "Look inside this thoughtfully arranged morning setup.",
+      "Your next routine begins with informed choices."
+    ],
+    "ctas": [
+      "Explore the fictional product details before considering any purchase.",
+      "Review the complete product information at your own pace.",
+      "Read the ingredient information and decide what matters most.",
+      "Take a closer look at this fictional demonstration concept."
+    ],
+    "problem_line": "Building a daily routine can involve many small choices.",
+    "product_line": "Demo Greens is a fictional demonstration powder concept.",
+    "social_proof_line": "This demonstration uses fictional packaging and an AI presenter.",
+    "broll": "Sunlit breakfast counter, plain glass and neutral linens, no labels",
+    "_path": "../brand_kit.yaml",
+    "_asset_hashes": {
+      "logo.png": "abc395d3093a6e4c39fce57740b88a7103148f511ad9125710c72734baf4e89b",
+      "packshot.png": "d279977ad50382773e09ee4ced4a649e5938a1c6097f2b13964889fd4618301c"
+    }
+  },
+  "variants": [
+    {
+      "id": "v0001-b5e85c434f",
+      "lines": {
+        "hook_line": "Start with the details of your routine.",
+        "problem_line": "Building a daily routine can involve many small choices.",
+        "product_shot": "Demo Greens is a fictional demonstration powder concept.",
+        "benefit_line": "Supports general wellbeing alongside regular meals and movement.",
+        "social_proof_line": "This demonstration uses fictional packaging and an AI presenter.",
+        "cta_line": "Review the complete product information at your own pace."
+      },
+      "avatar": {
+        "id": "ai-presenter-5",
+        "is_ai": true,
+        "description": "Fictional adult presenter in a white shirt, quiet apartment setting"
+      },
+      "broll": "Sunlit breakfast counter, plain glass and neutral linens, no labels"
+    },
+    {
+      "id": "v0002-64122720d3",
+      "lines": {
+        "hook_line": "Your next routine begins with informed choices.",
+        "problem_line": "Building a daily routine can involve many small choices.",
+        "product_shot": "Demo Greens is a fictional demonstration powder concept.",
+        "benefit_line": "Supports general wellbeing alongside regular meals and movement.",
+        "social_proof_line": "This demonstration uses fictional packaging and an AI presenter.",
+        "cta_line": "Explore the fictional product details before considering any purchase."
+      },
+      "avatar": {
+        "id": "ai-presenter-3",
+        "is_ai": true,
+        "description": "Fictional adult presenter wearing glasses, breakfast counter setting"
+      },
+      "broll": "Sunlit breakfast counter, plain glass and neutral linens, no labels"
+    },
+    {
+      "id": "v0003-56008221c4",
+      "lines": {
+        "hook_line": "A familiar ritual from a fresh perspective.",
+        "problem_line": "Building a daily routine can involve many small choices.",
+        "product_shot": "Demo Greens is a fictional demonstration powder concept.",
+        "benefit_line": "Helps support a balanced daily wellness routine.",
+        "social_proof_line": "This demonstration uses fictional packaging and an AI presenter.",
+        "cta_line": "Take a closer look at this fictional demonstration concept."
+      },
+      "avatar": {
+        "id": "ai-presenter-4",
+        "is_ai": true,
+        "description": "Fictional adult presenter in a navy sweater, dining room setting"
+      },
+      "broll": "Sunlit breakfast counter, plain glass and neutral linens, no labels"
+    },
+    {
+      "id": "v0004-b95e139f28",
+      "lines": {
+        "hook_line": "Make space for a simpler daily ritual.",
+        "problem_line": "Building a daily routine can involve many small choices.",
+        "product_shot": "Demo Greens is a fictional demonstration powder concept.",
+        "benefit_line": "Supports general wellbeing alongside regular meals and movement.",
+        "social_proof_line": "This demonstration uses fictional packaging and an AI presenter.",
+        "cta_line": "Explore the fictional product details before considering any purchase."
+      },
+      "avatar": {
+        "id": "ai-presenter-1",
+        "is_ai": true,
+        "description": "Fictional adult presenter in a neutral cotton shirt, kitchen setting"
+      },
+      "broll": "Sunlit breakfast counter, plain glass and neutral linens, no labels"
+    },
+    {
+      "id": "v0005-4a37640929",
+      "lines": {
+        "hook_line": "Small daily choices deserve a little attention.",
+        "problem_line": "Building a daily routine can involve many small choices.",
+        "product_shot": "Demo Greens is a fictional demonstration powder concept.",
+        "benefit_line": "Helps support a balanced daily wellness routine.",
+        "social_proof_line": "This demonstration uses fictional packaging and an AI presenter.",
+        "cta_line": "Explore the fictional product details before considering any purchase."
+      },
+      "avatar": {
+        "id": "ai-presenter-4",
+        "is_ai": true,
+        "description": "Fictional adult presenter in a navy sweater, dining room setting"
+      },
+      "broll": "Sunlit breakfast counter, plain glass and neutral linens, no labels"
+    },
+    {
+      "id": "v0006-eecf24b7cd",
+      "lines": {
+        "hook_line": "Keep the everyday process easy to understand.",
+        "problem_line": "Building a daily routine can involve many small choices.",
+        "product_shot": "Demo Greens is a fictional demonstration powder concept.",
+        "benefit_line": "Supports general wellbeing alongside regular meals and movement.",
+        "social_proof_line": "This demonstration uses fictional packaging and an AI presenter.",
+        "cta_line": "Review the complete product information at your own pace."
+      },
+      "avatar": {
+        "id": "ai-presenter-1",
+        "is_ai": true,
+        "description": "Fictional adult presenter in a neutral cotton shirt, kitchen setting"
+      },
+      "broll": "Sunlit breakfast counter, plain glass and neutral linens, no labels"
+    },
+    {
+      "id": "v0007-ebbd892878",
+      "lines": {
+        "hook_line": "Keep the everyday process easy to understand.",
+        "problem_line": "Building a daily routine can involve many small choices.",
+        "product_shot": "Demo Greens is a fictional demonstration powder concept.",
+        "benefit_line": "Helps support a balanced daily wellness routine.",
+        "social_proof_line": "This demonstration uses fictional packaging and an AI presenter.",
+        "cta_line": "Explore the fictional product details before considering any purchase."
+      },
+      "avatar": {
+        "id": "ai-presenter-3",
+        "is_ai": true,
+        "description": "Fictional adult presenter wearing glasses, breakfast counter setting"
+      },
+      "broll": "Sunlit breakfast counter, plain glass and neutral linens, no labels"
+    },
+    {
+      "id": "v0008-ae79507a3c",
+      "lines": {
+        "hook_line": "A familiar ritual from a fresh perspective.",
+        "problem_line": "Building a daily routine can involve many small choices.",
+        "product_shot": "Demo Greens is a fictional demonstration powder concept.",
+        "benefit_line": "Helps support a balanced daily wellness routine.",
+        "social_proof_line": "This demonstration uses fictional packaging and an AI presenter.",
+        "cta_line": "Take a closer look at this fictional demonstration concept."
+      },
+      "avatar": {
+        "id": "ai-presenter-2",
+        "is_ai": true,
+        "description": "Fictional adult presenter with short hair, sunlit studio setting"
+      },
+      "broll": "Sunlit breakfast counter, plain glass and neutral linens, no labels"
+    },
+    {
+      "id": "v0009-565709d2a9",
+      "lines": {
+        "hook_line": "Small daily choices deserve a little attention.",
+        "problem_line": "Building a daily routine can involve many small choices.",
+        "product_shot": "Demo Greens is a fictional demonstration powder concept.",
+        "benefit_line": "Supports general wellbeing alongside regular meals and movement.",
+        "social_proof_line": "This demonstration uses fictional packaging and an AI presenter.",
+        "cta_line": "Take a closer look at this fictional demonstration concept."
+      },
+      "avatar": {
+        "id": "ai-presenter-4",
+        "is_ai": true,
+        "description": "Fictional adult presenter in a navy sweater, dining room setting"
+      },
+      "broll": "Sunlit breakfast counter, plain glass and neutral linens, no labels"
+    },
+    {
+      "id": "v0010-ce7d94e889",
+      "lines": {
+        "hook_line": "Keep the everyday process easy to understand.",
+        "problem_line": "Building a daily routine can involve many small choices.",
+        "product_shot": "Demo Greens is a fictional demonstration powder concept.",
+        "benefit_line": "Helps support a balanced daily wellness routine.",
+        "social_proof_line": "This demonstration uses fictional packaging and an AI presenter.",
+        "cta_line": "Explore the fictional product details before considering any purchase."
+      },
+      "avatar": {
+        "id": "ai-presenter-2",
+        "is_ai": true,
+        "description": "Fictional adult presenter with short hair, sunlit studio setting"
+      },
+      "broll": "Sunlit breakfast counter, plain glass and neutral linens, no labels"
+    }
+  ]
+}
