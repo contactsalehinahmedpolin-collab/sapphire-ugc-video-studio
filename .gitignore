@@ -6,3 +6,12 @@ venv/
 *.log
 .DS_Store
 outputs/
+
+.env
+.env.*
+!.env.example
+.venv/
+outputs/
+*.egg-info/
+.pytest_cache/
+.impeccable/review/
