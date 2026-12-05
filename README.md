@@ -4,17 +4,21 @@ A local, open-source CLI for supplement brands selling mostly on Amazon—and th
 
 Python 3.11+, standard library and FFmpeg/ffprobe. No web UI, database or autonomous agents. No runtime Python dependencies; Whisper transcription and Pillow demo-asset regeneration are optional extras.
 
+## Browser studio
+
+[Open Sapphire Studio](https://sapphire-ad-engine-demo-review.editor-sapphirelead.chatgpt.site) — private to the owning ChatGPT account. No terminal is needed for the browser workflow. Create/save a brand kit, plan variants, render local product MP4s, review outputs and download files. Paid AI generation is disabled. See [browser source and setup](studio-web/README.md).
+
 ## Three-command quickstart
 
-From this repository's root, with Python 3.11+ and FFmpeg/ffprobe installed:
+From this repository's root, with `python3` pointing to Python 3.11+ and FFmpeg/ffprobe installed (on Polin’s Mac, use `/opt/homebrew/bin/python3.12` if needed):
 
 ```bash
-python3.11 -m pip install -e .
+python3 -m pip install -e .
 sae plan --format talking-head-ugc --kit examples/demo-brand/brand_kit.yaml --n 10 --out outputs/demo-plan
 sae render --plan outputs/demo-plan/variants.json --backend prompt-pack --out outputs/demo-pack
 ```
 
-This writes **10 prompt packs, not finished videos**. No key or API spend is involved. The checked-in fictional example is also under `examples/demo-brand/`. To use a virtual environment first: `python3.11 -m venv .venv`, then activate it. On macOS use `brew install ffmpeg-full` and put its bin directory on PATH; the minimal `ffmpeg` formula may lack `drawtext`. On Ubuntu: `sudo apt-get install ffmpeg`. `FFMPEG_BIN` and `FFPROBE_BIN` can select explicit binaries.
+This writes **10 prompt packs, not finished videos**. No key or API spend is involved. The checked-in fictional example is also under `examples/demo-brand/`. To use a virtual environment first: `python3 -m venv .venv`, then activate it. On macOS use `brew install ffmpeg-full` and put its bin directory on PATH; the minimal `ffmpeg` formula may lack `drawtext`. On Ubuntu: `sudo apt-get install ffmpeg`. `FFMPEG_BIN` and `FFPROBE_BIN` can select explicit binaries.
 
 For production use `--n 30` through `--n 200`. Planning refuses insufficient combinations after dedupe; it does not pad the batch with duplicates. The demonstration kit has enough combinations for 200, but its claims and assets are fictional fixtures, **not approved real marketing material**.
 
@@ -104,7 +108,7 @@ Replace `VARIANT_ID` with an ID from the plan. `assemble --variant ID` selects o
 
 Assembly normalizes/concatenates clips, overlays the real PNG and logo, burns timed script captions, adds persistent AI disclosure and the kit's disclaimer, creates a brand end card, and measures/normalizes narration to -14 LUFS with a -1 dBTP ceiling. Overlong narration is rejected rather than silently cut. Models do not guarantee consistent actor identity across shots. Only the first supplied packshot is used by the initial compositor; all kit assets remain locked.
 
-Install transcription only if needed: `python3.11 -m pip install -e '.[transcription]'`. `assemble --whisper` can use local word timestamps for captions. `qa --whisper` independently transcribes the final video. The first Whisper run may download a model. Without Whisper, `qa --transcript independent.json` accepts a **genuine observed transcript** with `text`, `source: "human_transcript"`, and `media_sha256` for the exact video. Do not submit the intended script as an observed transcript.
+Install transcription only if needed: `python3 -m pip install -e '.[transcription]'`. `assemble --whisper` can use local word timestamps for captions. `qa --whisper` independently transcribes the final video. The first Whisper run may download a model. Without Whisper, `qa --transcript independent.json` accepts a **genuine observed transcript** with `text`, `source: "human_transcript"`, and `media_sha256` for the exact video. Do not submit the intended script as an observed transcript.
 
 | Preset | Dimensions | Encoding |
 | --- | --- | --- |
@@ -126,10 +130,10 @@ AI actors may not claim a customer experience or personal result. An AI label do
 ## Tests, demo and current limits
 
 ```bash
-python3.11 -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -v
 # Optional development-only Pillow extra to regenerate the drawn fictional PNGs:
-python3.11 -m pip install -e '.[demo-assets]'
-python3.11 scripts/draw_demo_brand.py
+python3 -m pip install -e '.[demo-assets]'
+python3 scripts/draw_demo_brand.py
 ```
 
 The demo brand, packaging, claims and presenters are fictional. No sales, lift, conversions, testimonials or winning-performance numbers are claimed. Local synthetic-media smoke tests validate composition and export mechanics; a sine wave is a test signal, not a spoken demo. Such a fixture correctly fails caption/transcript QA when no observed speech transcript is present.
