@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sapphire Video Engine</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<header><a href="/" class="wordmark">SAPPHIRE <span>/ VIDEO ENGINE</span></a><span class="local">LOCAL WORKSPACE</span></header>
+<main>
+<div class="intro"><h1>One format.<br>A considered set of variants.</h1><p>Lock the product. Review the claims. Estimate before you render.</p></div>
+<div class="workspace">
+<form id="batch-form">
+<section aria-labelledby="inputs-heading"><h2 id="inputs-heading">Source files</h2><p class="hint">Paths are relative to the workspace where you started the server.</p>
+<label for="product">Product &amp; brand kit</label><input id="product" name="product" value="outputs/demo/inputs/product.json" required spellcheck="false">
+<label for="template">Reviewed template</label><input id="template" name="template" value="outputs/demo/inputs/template.json" required spellcheck="false">
+<label for="matrix">Variant matrix</label><input id="matrix" name="matrix" value="outputs/demo/inputs/matrix.json" required spellcheck="false">
+<p class="hint">New reference ad? Run <code>sapphire-video analyze</code>, then review its template before using it here.</p></section>
+<section aria-labelledby="batch-heading"><h2 id="batch-heading">Batch settings</h2>
+<div class="pair"><div><label for="preset">Destination</label><select id="preset" name="preset"><option value="meta">Meta Reels · 9:16</option><option value="amazon">Amazon listing · 16:9</option></select></div><div><label for="count">Variants</label><input id="count" name="count" type="number" min="1" max="200" value="20" required></div></div>
+<label for="out">Output directory</label><input id="out" name="out" value="outputs/ui-batch" required spellcheck="false">
+<div class="pair"><div><label for="mode">Render provider</label><select id="mode" name="mode"><option value="local">Local · silent packshot demo</option><option value="paid">BYOK · fal + ElevenLabs</option></select></div><div><label for="resolution">Resolution</label><select id="resolution"><option value="preview">Preview · one-third size</option><option value="full">Full size</option></select></div></div>
+<div id="paid-fields" hidden><label for="rates">Configured rates JSON</label><input id="rates" name="rates" placeholder="examples/my-rates.json"><label for="budget">Maximum estimated cost · USD</label><input id="budget" name="max_cost_usd" type="number" min="0" step="0.01" value="0"><p class="hint">Keys stay in .env. The cost cap uses your rates; it is not a provider billing limit.</p></div>
+</section>
+<div class="actions"><button type="submit" id="estimate">Estimate batch</button><button type="button" id="render" class="secondary">Render batch</button></div><p class="hint">Render uses the selected provider. BYOK rendering submits paid requests.</p>
+</form>
+<aside aria-labelledby="review-heading"><p class="eyebrow">02 / REVIEW</p><h2 id="review-heading">Know what leaves<br>the engine.</h2><ol><li><strong>Approved copy only</strong><span>Hooks and CTAs from the safe library. Benefits from your approved claims.</span></li><li><strong>Packaging stays exact</strong><span>Your image is composited. The model does not redraw the label.</span></li><li><strong>Every variant needs review</strong><span>A text gate cannot verify visual claims, voice, or platform acceptance.</span></li></ol>
+<div class="result" tabindex="-1" aria-live="polite" aria-atomic="true"><h3 id="status-title">Ready for an estimate</h3><p id="status-note">Run the demo first to create the example input files.</p><dl id="metrics" hidden><div><dt>Rendered</dt><dd id="rendered">—</dd></div><div><dt>Rejected</dt><dd id="rejected">—</dd></div><div><dt>Failed</dt><dd id="failed">—</dd></div><div><dt>Estimated USD</dt><dd id="cost">—</dd></div></dl><p id="output"></p></div>
+</aside>
+</div>
+<footer>Built for review. No automatic publishing. <span>v0.1 / MIT</span></footer>
+</main>
+</body></html>
