@@ -1,0 +1,9 @@
+{
+  "variant_id": "v0009-565709d2a9",
+  "kind": "tts",
+  "name": "voice.mp3",
+  "units": 351,
+  "model": "fal-ai/elevenlabs/tts/multilingual-v2",
+  "prompt": "Small daily choices deserve a little attention. Building a daily routine can involve many small choices. Demo Greens is a fictional demonstration powder concept. Supports general wellbeing alongside regular meals and movement. This demonstration uses fictional packaging and an AI presenter. Take a closer look at this fictional demonstration concept.",
+  "aspect": "9:16"
+}

@@ -1,0 +1,11 @@
+{
+  "variant_id": "v0009-565709d2a9",
+  "kind": "image",
+  "name": "image-03.png",
+  "units": 1,
+  "model": "fal-ai/flux/schnell",
+  "prompt": "Fictional AI presenter, no customer experience or endorsements. No text, logos, packaging, products, medical imagery or physical outcome comparisons. Fictional adult presenter in a navy sweater, dining room setting. Fictional presenter framed at eye level in a neutral room. Natural gestures.. Sunlit breakfast counter, plain glass and neutral linens, no labels",
+  "shot": 3,
+  "references": [],
+  "aspect": "9:16"
+}

@@ -46,6 +46,12 @@ def audit_script(text: str, duration_sec: float) -> dict:
     }
 
 
+def audit_variant_v2(variant: dict, kit: dict, format_: dict) -> dict:
+    """Shared v2 engine boundary; legacy audit_script remains unchanged."""
+    from sae.compliance import audit
+    return audit(variant, kit, format_)
+
+
 def main():
     p = argparse.ArgumentParser(description="Validate UGC ad script compliance & pacing before rendering.")
     p.add_argument("--script", type=str, help="Inline script text")

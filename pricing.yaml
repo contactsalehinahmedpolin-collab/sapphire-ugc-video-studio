@@ -1,0 +1,18 @@
+{
+  "note": "Operator-supplied rates, NOT vendor quotes. Set current positive rates and configured=true before paid generation. Actual charges UNKNOWN until invoices are reconciled.",
+  "backends": {
+    "prompt-pack": {"configured": true},
+    "fal": {
+      "configured": false,
+      "image_usd": null,
+      "clip_second_usd": null,
+      "tts_character_usd": null
+    },
+    "higgsfield": {
+      "configured": false,
+      "image_usd": null,
+      "clip_second_usd": null,
+      "tts_character_usd": null
+    }
+  }
+}

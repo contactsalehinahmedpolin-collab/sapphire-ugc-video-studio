@@ -6,3 +6,9 @@ venv/
 *.log
 .DS_Store
 outputs/
+.sae-venv/
+*.egg-info/
+build/
+dist/
+.env.*
+!.env.example

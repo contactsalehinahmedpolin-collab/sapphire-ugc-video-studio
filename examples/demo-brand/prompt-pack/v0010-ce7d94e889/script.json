@@ -1,0 +1,17 @@
+{
+  "id": "v0010-ce7d94e889",
+  "lines": {
+    "hook_line": "Keep the everyday process easy to understand.",
+    "problem_line": "Building a daily routine can involve many small choices.",
+    "product_shot": "Demo Greens is a fictional demonstration powder concept.",
+    "benefit_line": "Helps support a balanced daily wellness routine.",
+    "social_proof_line": "This demonstration uses fictional packaging and an AI presenter.",
+    "cta_line": "Explore the fictional product details before considering any purchase."
+  },
+  "avatar": {
+    "id": "ai-presenter-2",
+    "is_ai": true,
+    "description": "Fictional adult presenter with short hair, sunlit studio setting"
+  },
+  "broll": "Sunlit breakfast counter, plain glass and neutral linens, no labels"
+}

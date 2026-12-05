@@ -1,0 +1,9 @@
+{
+  "variant_id": "v0001-b5e85c434f",
+  "kind": "tts",
+  "name": "voice.mp3",
+  "units": 341,
+  "model": "fal-ai/elevenlabs/tts/multilingual-v2",
+  "prompt": "Start with the details of your routine. Building a daily routine can involve many small choices. Demo Greens is a fictional demonstration powder concept. Supports general wellbeing alongside regular meals and movement. This demonstration uses fictional packaging and an AI presenter. Review the complete product information at your own pace.",
+  "aspect": "9:16"
+}
