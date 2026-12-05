@@ -88,7 +88,9 @@ class Fal:
         self.voice = voice
 
     def generate_image(self, task, folder):
-        return self._generate(task, folder, {'prompt': task['prompt'], 'image_size': 'portrait_16_9', 'num_images': 1}, 'images')
+        size = 'landscape_16_9' if task.get('aspect') == '16:9' else 'portrait_16_9'
+        return self._generate(task, folder, {'prompt': task['prompt'], 'image_size': size, 'num_images': 1,
+                                           'output_format': 'png', 'enable_safety_checker': True}, 'images')
 
     def generate_clip(self, task, folder):
         image = Path(folder) / f"image-{task['shot']:02}.png"
@@ -96,7 +98,7 @@ class Fal:
             raise Error('Generate the unbranded start image before its clip')
         image_url = 'data:image/png;base64,' + base64.b64encode(image.read_bytes()).decode()
         return self._generate(task, folder, {'image_url': image_url, 'prompt': task['prompt'], 'duration': task['units'], 'resolution': '1080p',
-                                           'aspect_ratio': task.get('aspect', '9:16'), 'fps': 24,
+                                           'aspect_ratio': '16:9' if task.get('aspect') == '16:9' else '9:16', 'fps': 24,
                                            'generate_audio': False, 'enable_safety_checker': True}, 'video')
 
     def tts(self, task, folder):

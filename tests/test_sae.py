@@ -185,6 +185,16 @@ class EngineTests(unittest.TestCase):
             Fal().generate_image(task, self.out)
         self.assertTrue((self.out / task['name']).exists())
 
+    def test_fal_image_contract_requests_actual_png(self):
+        task = tasks(self.value)[0]
+        task['aspect'] = '16:9'
+        with patch.dict(os.environ, {'FAL_KEY': 'test-only'}), patch.object(Fal, '_generate') as call:
+            Fal().generate_image(task, self.out)
+        payload = call.call_args.args[2]
+        self.assertEqual(payload['output_format'], 'png')
+        self.assertEqual(payload['image_size'], 'landscape_16_9')
+        self.assertTrue(payload['enable_safety_checker'])
+
     def test_ambiguous_request_refuses_retry(self):
         task = tasks(self.value)[0]
         (self.out / (task['name'] + '.pending')).touch()
