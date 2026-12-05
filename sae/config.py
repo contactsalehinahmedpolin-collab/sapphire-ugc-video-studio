@@ -79,6 +79,8 @@ def read_kit(path):
         raise Error('Product facts must be a mapping')
     if not isinstance(kit['required_disclaimer'], str):
         raise Error('Disclaimer must be text')
+    if len({a.get('id') for a in kit['avatars']}) != len(kit['avatars']):
+        raise Error('Avatar ids must be unique')
     for avatar in kit['avatars']:
         if not re.fullmatch(r'[a-z0-9-]{1,60}', avatar.get('id', '')):
             raise Error('Invalid avatar id')

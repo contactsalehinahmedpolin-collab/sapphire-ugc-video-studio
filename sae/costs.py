@@ -25,10 +25,11 @@ def tasks(plan):
         for i, shot in enumerate(plan['format']['shots']):
             prompt = prompt_prefix + v['avatar']['description'] + '. ' + shot['visual'] + '. ' + v['broll']
             items.append({'variant_id': v['id'], 'kind': 'image', 'name': f'image-{i:02}.png', 'units': 1,
-                          'model': MODELS['image'], 'prompt': prompt, 'shot': i})
+                          'model': MODELS['image'], 'prompt': prompt, 'shot': i, 'references': []})
             items.append({'variant_id': v['id'], 'kind': 'clip', 'name': f'clip-{i:02}.mp4',
                           'units': clip_seconds(shot['duration_s']), 'duration_s': shot['duration_s'],
-                          'model': MODELS['clip'], 'prompt': prompt + ' Silent background, natural camera motion.', 'shot': i})
+                          'model': MODELS['clip'], 'prompt': prompt + ' Silent background, natural camera motion.', 'shot': i,
+                          'references': [{'file': f'image-{i:02}.png', 'role': 'unbranded_start_frame'}]})
         spoken = ' '.join(v['lines'][s['slot']] for s in plan['format']['shots'])
         items.append({'variant_id': v['id'], 'kind': 'tts', 'name': 'voice.mp3', 'units': len(spoken),
                       'model': MODELS['tts'], 'prompt': spoken})
@@ -49,6 +50,8 @@ def estimate(plan, pricing, backend):
     if backend == 'prompt-pack':
         result['cost_basis'] = 'No API calls. Manual generation costs excluded and UNKNOWN.'
         return result
+    if backend == 'higgsfield':
+        result['models'] = {kind: 'Operator-selected MCP model (UNKNOWN)' for kind in MODELS}
     rates = pricing.get('backends', {}).get(backend, {})
     valid = rates.get('configured') is True
     for key in ['image_usd', 'clip_second_usd', 'tts_character_usd']:

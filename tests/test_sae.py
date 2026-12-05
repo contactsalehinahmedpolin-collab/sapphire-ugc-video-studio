@@ -237,10 +237,6 @@ class MediaTests(unittest.TestCase):
         ffmpeg(['-i', self.video, '-an', '-c:v', 'copy', silent])
         with self.assertRaises(Error): export_video(silent, self.root / 'silent-out.mp4', 'amazon_listing')
 
-
-if __name__ == '__main__':
-    unittest.main()
-
 class PreflightTests(unittest.TestCase):
     def test_contrast_and_output_boundary(self):
         from sae.preflight import contrast, safe_media_folder
@@ -256,3 +252,24 @@ class PreflightTests(unittest.TestCase):
         result = preflight({'kit': kit, 'format': format_})
         self.assertEqual(before, sha(KIT.parent / 'packshot.png'))
         self.assertEqual(len(result['font_sha256']), 64)
+
+
+class InputBoundaryTests(unittest.TestCase):
+    def test_secret_fields_rejected_without_echo(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'kit.yaml'
+            path.write_text('{"nested": {"FAL_KEY": "never-display-fixture"}}')
+            with self.assertRaises(Error) as exc:
+                load(path)
+            self.assertNotIn('never-display-fixture', str(exc.exception))
+
+    def test_clip_references_start_image_not_packshot(self):
+        kit, format_ = read_kit(KIT), read_format(FORMAT)
+        value = {'kit': kit, 'format': format_, 'variants': variants(format_, kit, 1)}
+        clip = next(t for t in tasks(value) if t['kind'] == 'clip')
+        self.assertEqual(clip['references'], [{'file': 'image-00.png', 'role': 'unbranded_start_frame'}])
+        self.assertNotIn('packshot.png', clip['prompt'])
+
+
+if __name__ == '__main__':
+    unittest.main()

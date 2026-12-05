@@ -18,6 +18,8 @@ def spec_check(metadata, preset, file_size):
         raise Error('Unknown export preset')
     cfg = PRESETS[preset]
     reasons, warnings = [], []
+    if 'mp4' not in metadata.get('format', {}).get('format_name', '').split(','):
+        reasons.append('Requires MP4 container')
     videos = [s for s in metadata.get('streams', []) if s.get('codec_type') == 'video']
     audio = [s for s in metadata.get('streams', []) if s.get('codec_type') == 'audio']
     if not videos:

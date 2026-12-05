@@ -1,6 +1,6 @@
 """Deterministic variant matrix; no generated or inferred benefit claims."""
-import itertools
 import random
+import math
 import json
 import hashlib
 from pathlib import Path
@@ -26,13 +26,18 @@ def variants(format_, kit, n):
     if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= 200:
         raise Error('Choose 1–200 variants (30–200 for a production batch)')
     axes = [dedupe(kit['hooks']), dedupe(allowed_claims(kit)), kit['avatars'], dedupe(kit['ctas'])]
-    combinations = list(itertools.product(*axes))
-    if len(combinations) < n:
-        raise Error(f'Only {len(combinations)} unique combinations remain after deduplication; expand the kit')
-    random.Random(0).shuffle(combinations)
+    total = math.prod(len(axis) for axis in axes)
+    if total < n:
+        raise Error(f'Only {total} unique combinations remain after deduplication; expand the kit')
+    # Sample mixed-radix indices; never materialize a potentially huge Cartesian product.
+    selected = random.Random(0).sample(range(total), n)
     results = []
-    for i in range(n):
-        hook, claim, avatar, cta = combinations[i]
+    for i, index in enumerate(selected):
+        choices = []
+        for axis in reversed(axes):
+            index, digit = divmod(index, len(axis))
+            choices.append(axis[digit])
+        hook, claim, avatar, cta = reversed(choices)
         lines = {'hook_line': hook, 'problem_line': kit['problem_line'], 'product_shot': kit['product_line'],
                  'benefit_line': claim, 'social_proof_line': kit['social_proof_line'], 'cta_line': cta}
         content_id = hashlib.sha256(json.dumps([format_['id'], lines, avatar], sort_keys=True).encode()).hexdigest()[:10]

@@ -24,9 +24,23 @@ def load(path):
         value = json.loads(Path(path).read_text(encoding='utf-8'))
     except (OSError, ValueError):
         raise Error('Cannot read configuration. Use the documented JSON-compatible YAML syntax.') from None
+    reject_credentials(value)
     if not isinstance(value, dict):
         raise Error('Configuration must be a mapping')
     return value
+
+
+def reject_credentials(value):
+    """Catch accidental secret fields before a config is copied into an artifact."""
+    forbidden = {'api_key', 'apikey', 'fal_key', 'authorization', 'password', 'secret', 'access_token', 'refresh_token'}
+    if isinstance(value, dict):
+        for key, child in value.items():
+            if str(key).casefold().replace('-', '_') in forbidden:
+                raise Error('Credentials are forbidden in configuration files; use environment variables only')
+            reject_credentials(child)
+    elif isinstance(value, list):
+        for child in value:
+            reject_credentials(child)
 
 
 def save(path, data):

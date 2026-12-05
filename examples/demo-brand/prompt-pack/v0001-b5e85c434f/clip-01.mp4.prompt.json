@@ -7,5 +7,11 @@
   "model": "fal-ai/ltx-2.3/image-to-video",
   "prompt": "Fictional AI presenter, no customer experience or endorsements. No text, logos, packaging, products, medical imagery or physical outcome comparisons. Fictional adult presenter in a white shirt, quiet apartment setting. Fictional presenter framed at eye level in a neutral room. Natural gestures.. Sunlit breakfast counter, plain glass and neutral linens, no labels Silent background, natural camera motion.",
   "shot": 1,
+  "references": [
+    {
+      "file": "image-01.png",
+      "role": "unbranded_start_frame"
+    }
+  ],
   "aspect": "9:16"
 }
