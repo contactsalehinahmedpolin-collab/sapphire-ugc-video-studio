@@ -87,7 +87,7 @@ def main(argv=None):
     except EngineError as exc:
         print(str(exc), file=sys.stderr)
         return 2
-    except (ValidationError, OSError, ValueError):
+    except Exception:
         # Pydantic errors can echo arbitrary input, so never dump them or a traceback.
         print('Input or execution rejected. Check schema, assets, budget and .env configuration; provider details are never logged.', file=sys.stderr)
         return 2

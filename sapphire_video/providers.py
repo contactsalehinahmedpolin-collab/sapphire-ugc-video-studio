@@ -76,7 +76,9 @@ class FalVideo:
             state = request('GET', job + '/status', headers=self.headers).json()['status']
             if state == 'COMPLETED':
                 data = request('GET', job, headers=self.headers).json()
-                download(data['video']['url'], out, max_bytes=300_000_000)
+                target = Path(out).with_suffix('.partial.mp4')
+                download(data['video']['url'], target, max_bytes=300_000_000)
+                target.replace(out)
                 return
             if state not in ('IN_QUEUE', 'IN_PROGRESS'):
                 raise EngineError('Video job failed; saved receipt retained for billing reconciliation')
@@ -96,7 +98,9 @@ class ElevenVoice:
         response = request('POST', 'https://api.elevenlabs.io/v1/text-to-speech/' + self.voice,
                            headers={'xi-api-key': self.key}, params={'output_format': 'mp3_44100_128'},
                            json={'text': text, 'model_id': 'eleven_multilingual_v2'})
-        Path(out).write_bytes(response.content)
+        target = Path(out).with_suffix('.partial.mp3')
+        target.write_bytes(response.content)
+        target.replace(out)
 
 
 class GeminiAnalyzer:

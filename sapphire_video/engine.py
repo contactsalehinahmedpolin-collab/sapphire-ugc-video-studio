@@ -10,7 +10,7 @@ from .models import Product, Matrix, Template, Rates, PRESETS
 from .compliance import audit
 from .io import EngineError, read_json, write_json
 from .media import overlay, render_scene, assemble, duration
-from .providers import VIDEO_PROVIDERS, VOICE_PROVIDERS, required
+from .providers import VIDEO_PROVIDERS, VOICE_PROVIDERS, IMAGE_PROVIDERS
 
 
 def digest(path):
@@ -49,6 +49,7 @@ def make_plan(product, template, matrix, count, preset, mode, rates):
     if mode == 'paid' and any(s.duration > 10 for s in template.scenes):
         raise EngineError('Paid video scenes must be at most 10 seconds; split longer scenes')
     report = audit(product, matrix, template)
+    costs_known = mode == 'local' or (rates.configured and rates.video_per_second > 0 and rates.voice_per_1000_characters > 0)
     variants = []
     # Spread requested subsets across the whole matrix rather than filling only the first hook.
     indices = [i * len(combinations) // count for i in range(count)]
@@ -60,14 +61,14 @@ def make_plan(product, template, matrix, count, preset, mode, rates):
         chars = sum(len(s['text']) for s in scenes)
         estimated = billable_seconds * rates.video_per_second + chars / 1000 * rates.voice_per_1000_characters if mode == 'paid' else 0
         variants.append({'id': f'video-{i+1:03}', 'avatar': avatar.model_dump(), 'scenes': scenes,
-                         'estimate_usd': round(estimated, 6), 'estimated_billable_video_seconds': billable_seconds if mode == 'paid' else 0})
+                         'estimate_usd': round(estimated, 6) if costs_known else None, 'estimated_billable_video_seconds': billable_seconds if mode == 'paid' else 0})
     assets = {p: digest(p) for p in [*product.images, product.brand.logo, product.brand.font]}
     return {'version': 1, 'mode': mode, 'preset': preset, 'count': count, 'variants': variants,
             'template': template.model_dump(), 'product': product.model_dump(), 'asset_sha256': assets,
             'compliance': report, 'rates': rates.model_dump(),
-            'estimated_total_usd': round(sum(v['estimate_usd'] for v in variants), 6),
+            'estimated_total_usd': round(sum(v['estimate_usd'] for v in variants), 6) if costs_known else None,
             'actual_total_usd': None, 'cost_note': 'Operator-rate estimate; actual invoices must be reconciled. Analysis excluded.',
-            'rates_missing': mode == 'paid' and not rates.configured}
+            'rates_missing': mode == 'paid' and (not rates.configured or rates.video_per_second <= 0 or rates.voice_per_1000_characters <= 0)}
 
 
 def record(path, **data):
@@ -93,7 +94,7 @@ def run_batch(plan, out, config=None, dry_run=True, max_cost=None, preview=False
 
 
 def _run(plan, out, config, dry_run, max_cost, preview):
-    fingerprint = hashlib.sha256(json.dumps({'plan': plan, 'preview': preview}, sort_keys=True).encode()).hexdigest()
+    fingerprint = hashlib.sha256(json.dumps({'plan': plan, 'preview': preview, 'voice_id': config.get('ELEVENLABS_VOICE_ID') if plan['mode'] == 'paid' else None}, sort_keys=True).encode()).hexdigest()
     existing = out / 'plan.json'
     if existing.exists() and read_json(existing).get('fingerprint') != fingerprint:
         raise EngineError('Batch inputs changed; choose a new output directory')
@@ -104,7 +105,8 @@ def _run(plan, out, config, dry_run, max_cost, preview):
         write_json(folder / 'compliance.json', plan['compliance'])
         write_json(folder / 'script.json', variant)
     summary = {'count': plan['count'], 'rendered': 0, 'rejected': 0, 'failed': 0, 'dry_run': dry_run,
-               'estimated_total_usd': plan['estimated_total_usd'], 'actual_total_usd': None,
+               'estimated_total_usd': None if plan['rates_missing'] else plan['estimated_total_usd'], 'actual_total_usd': None,
+               'rates_missing': plan['rates_missing'],
                'publish_ready': False, 'review_required': True}
     if not plan['compliance']['text_gate_passed']:
         summary['rejected'] = plan['count']
@@ -143,13 +145,13 @@ def _run(plan, out, config, dry_run, max_cost, preview):
                 bg, speech = folder / f'background-{i:02}.mp4', folder / f'voice-{i:02}.mp3'
                 if video and not bg.exists():
                     receipt = folder / f'video-job-{i:02}.json'
-                    if not receipt.exists():
-                        record(ledger, variant=variant['id'], scene=i, provider='fal', status='submitted_or_uncertain',
-                               estimated_usd=round((6 if scene['duration'] <= 6 else 8 if scene['duration'] <= 8 else 10) * plan['rates']['video_per_second'], 6), actual_usd=None)
                     # Submission marker makes ambiguous network failures fail closed.
                     pending = folder / f'video-submit-{i:02}.pending'
                     if pending.exists() and not receipt.exists():
                         raise EngineError('Ambiguous video submission; reconcile provider dashboard before removing pending marker')
+                    if not receipt.exists():
+                        record(ledger, variant=variant['id'], scene=i, provider='fal', status='submitted_or_uncertain',
+                               estimated_usd=round((6 if scene['duration'] <= 6 else 8 if scene['duration'] <= 8 else 10) * plan['rates']['video_per_second'], 6), actual_usd=None)
                     pending.touch()
                     video.generate('Silent lifestyle background. No text, logos, products, medical imagery or customer endorsements. ' +
                                    variant['avatar']['description'] + '. Composition: ' + scene['visual'],
@@ -164,7 +166,9 @@ def _run(plan, out, config, dry_run, max_cost, preview):
                     voice.generate(scene['text'], speech)
                 if voice and duration(speech) > scene['duration'] - .05:
                     raise EngineError('Voice exceeds scene timing; shorten copy or extend template in a new batch')
-                overlay(png, product, product.images[i % len(product.images)], scene['text'], scene['slot'], size, transparent=bool(video))
+                locked_image = folder / f'pack-{i:02}.image'
+                IMAGE_PROVIDERS['locked']().prepare(Path(product.images[i % len(product.images)]), locked_image)
+                overlay(png, product, locked_image, scene['text'], scene['slot'], size, transparent=bool(video))
                 render_scene(png, clip, scene['duration'], size, bg if video else None, speech if voice else None, preview)
             assemble(clips, final)
             measured = duration(final)
@@ -177,6 +181,7 @@ def _run(plan, out, config, dry_run, max_cost, preview):
                        'publish_ready': False, 'manual_visual_review_required': True})
             record(ledger, variant=variant['id'], status='rendered', estimated_usd=variant['estimate_usd'],
                    actual_usd=0 if not video else None, billable_event=False)
+            (folder / 'error.json').unlink(missing_ok=True)
             summary['rendered'] += 1
         except Exception as exc:
             summary['failed'] += 1

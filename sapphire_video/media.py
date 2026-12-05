@@ -91,12 +91,16 @@ def render_scene(overlay_path, out, seconds, size, background=None, voice=None, 
         filters += [f'[{audio_idx}:a]apad[a]']
     args += ['-filter_complex', ';'.join(filters), '-map', '[v]']
     args += ['-map', '[a]', '-c:a', 'aac'] if voice else ['-an']
-    args += ['-t', seconds, '-r', 24, '-c:v', 'libx264', '-preset', 'ultrafast' if preview else 'fast', '-crf', '25' if preview else '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]
+    target = Path(out).with_suffix('.partial.mp4')
+    args += ['-t', seconds, '-r', 24, '-c:v', 'libx264', '-preset', 'ultrafast' if preview else 'fast', '-crf', '25' if preview else '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', target]
     ffmpeg(args)
+    target.replace(out)
 
 
 def assemble(scenes, out):
     # Only internally generated, relative scene names enter the concat manifest.
     manifest = Path(out).parent / 'concat.txt'
     manifest.write_text(''.join(f"file '{Path(s).name}'\n" for s in scenes), encoding='utf-8')
-    ffmpeg(['-f', 'concat', '-safe', '1', '-i', manifest, '-c', 'copy', '-movflags', '+faststart', out])
+    target = Path(out).with_suffix('.partial.mp4')
+    ffmpeg(['-f', 'concat', '-safe', '1', '-i', manifest, '-c', 'copy', '-movflags', '+faststart', target])
+    target.replace(out)
