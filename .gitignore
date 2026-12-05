@@ -15,3 +15,6 @@ outputs/
 *.egg-info/
 .pytest_cache/
 .impeccable/review/
+examples/my-rates.json
+build/
+dist/
