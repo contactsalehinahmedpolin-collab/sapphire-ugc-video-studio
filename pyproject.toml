@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sapphire-supplement-ad-engine"
+version = "0.1.0"
+description = "CLI supplement ad planning, compliance, cost ledger and video QA"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = []
+
+[project.optional-dependencies]
+transcription = ["openai-whisper"]
+demo-assets = ["Pillow>=10"]
+
+[project.scripts]
+sae = "sae.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sae*", "scripts*"]
+
+[tool.setuptools.package-data]
+sae = ["data/*.yaml"]
