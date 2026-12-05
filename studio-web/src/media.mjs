@@ -3,18 +3,18 @@ let ffmpegPromise;
 export const loadImage=source=>new Promise((resolve,reject)=>{const image=new Image;image.onload=()=>resolve(image);image.onerror=()=>reject(new Error('Could not decode this image. Use a valid PNG.'));image.src=source;});
 function wrap(ctx,text,maxWidth){const lines=[];let line='';for(const word of String(text).split(/\s+/)){const next=(line+' '+word).trim();if(ctx.measureText(next).width>maxWidth&&line){lines.push(line);line=word;}else line=next;}if(line)lines.push(line);return lines;}
 export function drawScene(canvas,project,variant,time,pack,logo){
- const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,k=project.kit,wide=w>h;
+ const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,k=project.kit,wide=w>h;const family=k.fontData?'SapphireBrand':'system-ui';
  const index=project.format.shots.findIndex(s=>time>=s.start_s&&time<s.start_s+s.duration_s),shot=project.format.shots[index<0?project.format.shots.length-1:index];
  ctx.fillStyle=k.colors.background;ctx.fillRect(0,0,w,h);
  const accent=ctx.createRadialGradient(w*.65,h*.28,0,w*.65,h*.28,w*.8);accent.addColorStop(0,k.colors.accent+'38');accent.addColorStop(1,k.colors.background);ctx.fillStyle=accent;ctx.fillRect(0,0,w,h);
- const m=w*.075;ctx.fillStyle=k.colors.foreground;ctx.font=`600 ${Math.round(w*(wide?.018:.033))}px system-ui`;ctx.fillText(k.name.toUpperCase(),m,h*.09);
+ const m=w*.075;ctx.fillStyle=k.colors.foreground;ctx.font=`600 ${Math.round(w*(wide?.018:.033))}px ${family}`;ctx.fillText(k.name.toUpperCase(),m,h*.09);
  const motion=1+Math.sin(time/project.format.duration_s*Math.PI)*.025,boxW=w*(wide?.32:.54),boxH=h*(wide?.45:.42),scale=Math.min(boxW/pack.width,boxH/pack.height)*motion,pw=pack.width*scale,ph=pack.height*scale;
  ctx.save();ctx.shadowColor='#00000040';ctx.shadowBlur=w*.04;ctx.shadowOffsetY=w*.02;ctx.drawImage(pack,(w-pw)/2,h*(wide?.18:.19)+(boxH-ph)/2,pw,ph);ctx.restore();
  if(logo){const ls=Math.min(w*.22/logo.width,h*.055/logo.height);ctx.drawImage(logo,w-m-logo.width*ls,h*.055,logo.width*ls,logo.height*ls);}
- const fontSize=Math.round(w*(wide?.027:.05));ctx.font=`600 ${fontSize}px system-ui`;ctx.fillStyle=k.colors.foreground;const lines=wrap(ctx,variant.lines[shot.slot],w-m*2);let y=h*(wide?.69:.67);for(const line of lines.slice(0,4)){ctx.fillText(line,m,y);y+=fontSize*1.25;}
- ctx.fillStyle=k.colors.accent;ctx.fillRect(m,h*.84,w-m*2,Math.max(2,w*.002));ctx.fillStyle=k.colors.foreground;ctx.font=`500 ${Math.round(w*(wide?.012:.024))}px system-ui`;ctx.fillText(DISCLOSURE,m,h*.88);
- const small=Math.round(w*(wide?.011:.019));ctx.font=`${small}px system-ui`;const d=wrap(ctx,k.required_disclaimer,w-m*2);d.forEach((line,i)=>ctx.fillText(line,m,h*.92+i*small*1.28));
- if(k.fictional){ctx.font=`500 ${Math.round(w*.012)}px system-ui`;ctx.fillStyle=k.colors.foreground;ctx.textAlign='right';ctx.fillText('FICTIONAL DEMO',w-m,h*.98);ctx.textAlign='left';}
+ const fontSize=Math.round(w*(wide?.027:.05));ctx.font=`600 ${fontSize}px ${family}`;ctx.fillStyle=k.colors.foreground;const lines=wrap(ctx,variant.lines[shot.slot],w-m*2);let y=h*(wide?.69:.67);for(const line of lines.slice(0,4)){ctx.fillText(line,m,y);y+=fontSize*1.25;}
+ ctx.fillStyle=k.colors.accent;ctx.fillRect(m,h*.84,w-m*2,Math.max(2,w*.002));ctx.fillStyle=k.colors.foreground;ctx.font=`500 ${Math.round(w*(wide?.012:.024))}px ${family}`;ctx.fillText(DISCLOSURE,m,h*.88);
+ const small=Math.round(w*(wide?.011:.019));ctx.font=`${small}px ${family}`;const d=wrap(ctx,k.required_disclaimer,w-m*2);d.forEach((line,i)=>ctx.fillText(line,m,h*.92+i*small*1.28));
+ if(k.fictional){ctx.font=`500 ${Math.round(w*.012)}px ${family}`;ctx.fillStyle=k.colors.foreground;ctx.textAlign='right';ctx.fillText('FICTIONAL DEMO',w-m,h*.98);ctx.textAlign='left';}
  return shot;
 }
 async function loadScript(url){if(url.includes('ffmpeg.js')&&window.FFmpegWASM)return;await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=url;s.onload=resolve;s.onerror=()=>reject(new Error('Video tools failed to load. Check your connection and retry.'));document.head.appendChild(s);});}

@@ -29,6 +29,7 @@ export function validateKit(k){
  for(const value of [...(k.hooks||[]),...(k.ctas||[]),...(k.approved_claims||[]),...(k.banned_words||[])])if(typeof value!=='string'||value.length>400)errors.push('Copy lines must be at most 400 characters');
  for(const key of ['background','foreground','accent'])if(!/^#[0-9a-f]{6}$/i.test(k.colors?.[key]||''))errors.push('Invalid '+key+' color');
  if(k.packshot&&!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(k.packshot))errors.push('Use a PNG packshot');
+ if(k.fontData&&(typeof k.fontData!=='string'||!/^data:[a-zA-Z0-9.+\/-]+;base64,[A-Za-z0-9+/=]+$/.test(k.fontData)||k.fontData.length>1_500_000))errors.push('Invalid or oversized brand font');
  if(k.packshot?.length>5_600_000||k.logoData?.length>1_500_000)errors.push('Packshot/logo exceeds upload size');
  for(const a of k.avatars||[])if(!/^[a-z0-9-]{1,60}$/.test(a.id||'')||typeof a.description!=='string'||a.description.length>400)errors.push('Invalid actor');
  return [...new Set(errors)];
