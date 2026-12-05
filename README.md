@@ -149,6 +149,10 @@ Rerun with identical inputs and output directory to reuse finished clips and sav
 
 The UI binds only to `127.0.0.1`, checks Host/Origin and session tokens, and restricts paths to the launch workspace. It is a trusted local tool, not a multi-user or internet-facing service. Restarting loses UI status but preserves batch files; inspect those before retrying.
 
+## CI definition
+
+`docs/ci/test.yml` contains a GitHub Actions definition for Python 3.9/3.12 tests and a local render smoke check. It is **inactive**: the credential used to open this PR lacks GitHub's `workflow` scope. A repository owner with workflow write permission can move it to `.github/workflows/test.yml`. Local tests and renders were run; no hosted CI success is claimed.
+
 ## Roadmap and limits
 
 - Live paid-provider integration verification with a reviewed real product and explicit spend approval.
